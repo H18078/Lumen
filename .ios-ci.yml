@@ -14,9 +14,9 @@ generate_command: 'true'
 
 # CI 机上固定的工具链。镜像升级后若报"没有这个模拟器"，按报错列表改这里。
 toolchain:
-  xcode: '27.2'
-  simulator: 'iPhone 18 Pro'
-  ios: '27.2'
+  xcode: '26.6'
+  simulator: 'iPhone 17 Pro'
+  ios: '26.5'
 
 build_test:
   # 留空 = 跑 scheme 里的全部测试（当前只有 LumenTests 单元测试）。
