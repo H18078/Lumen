@@ -1,0 +1,40 @@
+# 等级 1 · Build & Test
+#
+# 入口工作流由中央仓库提供，必须 pin 到 release commit（不要用 @main）。
+# 升级时把下面 uses 的 SHA 和注释里的版本号一起改成新 release。
+name: Build & Test
+
+on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 测试范围
+        type: choice
+        options: [fast, ui, full]
+        default: fast
+      record_snapshots:
+        description: 录制/更新快照
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-test-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    uses: wenjinliuu/ios-ci-workflows/.github/workflows/build-test.yml@df71d6096d6d39ea799179cb2635703548b07ae0 # v1.1.0
+    with:
+      suite: ${{ inputs.suite || '' }}
+      record_snapshots: ${{ inputs.record_snapshots || false }}

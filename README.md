@@ -26,6 +26,17 @@ iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
 
 > 也可以在对话内点模型胶囊 → 右上角刷新按钮，从服务商拉取当前账号可用的模型列表。
 
+## 云端构建与测试（CI）
+
+仓库接入了 [wenjinliuu/ios-ci-workflows](https://github.com/wenjinliuu/ios-ci-workflows) 的 **等级 1 · Build & Test**：
+
+- push 或开 PR 后，GitHub Actions 会自动编译 `Lumen` 并跑 `LumenTests` 里的单元测试；改动只涉及 Markdown/docs 的提交会被跳过。
+- 测试报告、失败原因和录屏都看 PR/commit 上的 CI 报告（本机没有 Xcode，不在本地编译）。
+- 需要手动跑时，在 Actions 页面选 `Build & Test` → `Run workflow`；`suite` 选 `fast`（默认）/ `ui` / `full`，需要重录快照再勾 `record_snapshots`。
+- 配置在 `.ios-ci.yml`（工程、scheme、工具链版本），入口是 `.github/workflows/build-test.yml`（已 pin 到 release commit `df71d60` / v1.1.0）。协约见 `AGENTS.md`。
+
+把仓库推到 GitHub 后第一次运行需要先在仓库 Settings → Actions 里允许运行工作流；升级 CI 时的规则（新功能带测试、删测试要写理由、界面改动先录快照）见上面的 `AGENTS.md`。
+
 ## 目录结构
 
 ```
@@ -53,6 +64,18 @@ Lumen/
 │   └── Settings/               # 全局设置、API Key 管理
 ├── Assets.xcassets/            # AppIcon、AccentColor
 └── docs/ios26-liquid-glass-api.md   # Liquid Glass API 速查（研究笔记）
+
+LumenTests/                      # 单元测试（CI 入口）
+├── ChatEngineTests.swift        # Transcript 组装、temperature 夹取
+├── ConversationStoreTests.swift # SwiftData 持久化/级联/标题
+├── ProviderCatalogTests.swift   # 模型清单与展示名
+├── AppSettingsTests.swift       # 偏好校验与持久化
+└── ErrorPresenterTests.swift    # 错误 → 中文提示
+
+.ios-ci.yml                      # CI 配置（工程/scheme/工具链）
+.github/workflows/build-test.yml # CI 入口（pin 到 ios-ci-workflows release）
+AGENTS.md                        # 协作约定（测试、快照、部署规则）
+scripts/make_app_icon.py         # 可复现地生成 App 图标
 ```
 
 ## 架构
@@ -82,6 +105,6 @@ ConversationListView ──► ChatView ──► ChatEngine ──► AnyLangua
 
 ## 已知限制
 
-- 本仓库在 Linux 上生成，**未在 Xcode 中实际编译过**（环境没有 macOS/Xcode）。代码按 iOS 17 + Xcode 26 SDK 的手写工程校验过结构，但首次打开时仍可能需要按编译器提示微调（最可能是 Swift 6 并发标注与个别 SDK 签名差异）。
-- 未包含 App Store 签名、隐私清单（PrivacyInfo.xcprivacy）与 CI 配置。
+- 本仓库在 Linux 上生成，**本地没有 Xcode 可用**；编译与测试以 CI 结果为准（见上一节）。代码按 iOS 17 + Xcode 26 SDK 的手写工程校验过结构，首次 CI 运行仍可能需要按编译器提示微调（最可能是个别 SDK 签名差异或 Swift 6 并发标注）。
+- 未包含 App Store 签名用的 Team、隐私清单（PrivacyInfo.xcprivacy）与 TestFlight 分发（如需，可按 `ios-ci-workflows` 的等级 2 接入并配置对应 Secrets）。
 - 没有实现多模态（图片/语音）、联网搜索与提示词库。
