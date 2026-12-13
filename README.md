@@ -1,0 +1,87 @@
+# Lumen · iOS AI 聊天
+
+一个纯云端、原生 SwiftUI 的 AI 聊天 App 示例。界面语言为中文，视觉基于 **Liquid Glass**（iOS 26）并为 iOS 17–18 提供材质降级。模型接入使用 [AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel)，只连接云端提供商（OpenAI / Anthropic），**不含任何本地模型**。
+
+```
+iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
+```
+
+## 功能
+
+- **对话**：流式输出、停止生成、Markdown 渲染（标题/列表/引用/表格/代码块/链接/粗斜体/删除线）、一键复制、token 用量提示。
+- **多云接入**：OpenAI（GPT 系列）与 Anthropic（Claude 系列）直接用各自官方 API，请求从设备直连，费用记在用户自己的账户。
+- **自带 Key**：API Key 只存 Keychain（`kSecAttrAccessibleAfterFirstUnlock`），不进 UserDefaults、不进 SwiftData、不打日志、不经过任何第三方后端。
+- **模型选择**：每个对话独立选择提供商与模型；内置精选清单开箱可用，填写 Key 后可一键从 `/v1/models` 拉取服务端最新列表（失败自动回退内置清单）。
+- **会话管理**：SwiftData 持久化，侧滑删除，自动用首条消息生成标题，相对时间显示。
+- **每个对话独立参数**：系统提示词、temperature、最大输出 token。
+- **Liquid Glass**：iOS 26 上气泡、输入栏、按钮使用真正的 `glassEffect(_:in:)`，操作按钮使用系统 `.glass` / `.glassProminent` 按钮样式，旧系统回退到 `.ultraThinMaterial`；支持 Reduce Motion、浅色/深色、四套动态渐变背景。
+- **错误处理**：401/403/429/5xx/断网/超时/上下文超限等映射为可执行的中文提示。
+
+## 快速开始
+
+1. 用 **Xcode 26.4 或更新版本** 打开 `Lumen.xcodeproj`（AnyLanguageModel 1.5.0 要求 Swift 6.3 工具链）。
+2. 选中 `Lumen` target → Signing & Capabilities → 选择你自己的 Team（工程里没有写死 `DEVELOPMENT_TEAM`）。工程用 Swift 5 语言模式构建，避免手写代码在 Swift 6 严格并发下的误报。
+3. 选择 iOS 17+ 模拟器或真机运行。首次启动会提示配置 API Key。
+4. 在「设置」中粘贴 OpenAI 或 Anthropic 的 Key，保存后即可开始对话。Key 的自助获取入口在设置页有链接。
+
+> 也可以在对话内点模型胶囊 → 右上角刷新按钮，从服务商拉取当前账号可用的模型列表。
+
+## 目录结构
+
+```
+Lumen/
+├── LumenApp.swift              # App 入口：ModelContainer、环境注入
+├── Models/
+│   ├── Conversation.swift      # SwiftData 模型 + 展示/排序派生属性
+│   └── ChatMessage.swift       # 消息模型 + 追加逻辑
+├── Core/
+│   ├── ChatEngine.swift        # AnyLanguageModel 封装：流式事件、用量、取消
+│   ├── AppSettings.swift       # 偏好（UserDefaults）+ Key 生命周期（Keychain）
+│   ├── Keychain.swift          # Security 框架薄封装
+│   ├── ModelDirectory.swift    # /v1/models 拉取 + 回退
+│   ├── ProviderCatalog.swift   # 提供商元数据与内置模型清单
+│   └── ErrorPresenter.swift    # 错误 → 中文可操作提示
+├── DesignSystem/
+│   ├── Theme.swift             # 尺寸、配色、自适应背景
+│   ├── GlassSurface.swift      # Liquid Glass / 材质降级（唯一可用性分界点）
+│   ├── AmbientBackground.swift # 缓慢漂移的光晕背景
+│   ├── Components.swift        # 玻璃卡片、区块标题等
+│   └── MarkdownView.swift      # 轻量 Markdown 渲染器
+├── Features/
+│   ├── Conversations/          # 对话列表
+│   ├── Chat/                   # 聊天页、气泡、输入栏、模型选择、对话设置
+│   └── Settings/               # 全局设置、API Key 管理
+├── Assets.xcassets/            # AppIcon、AccentColor
+└── docs/ios26-liquid-glass-api.md   # Liquid Glass API 速查（研究笔记）
+```
+
+## 架构
+
+```
+ConversationListView ──► ChatView ──► ChatEngine ──► AnyLanguageModel
+      (SwiftData)          (SwiftUI)    (流式事件)      ├── OpenAILanguageModel
+                                                        └── AnthropicLanguageModel
+```
+
+- `ChatEngine` 把持久化的 `Conversation` 转成 `Transcript`（历史 + 系统提示词），用 `LanguageModelSession(model:tools:transcript:)` 重建会话，再 `streamResponse(to:options:)` 流式返回。
+- 每个事件是 `.token(String)` / `.usage(input:output:)` / `.finished`，流结束用 `AsyncThrowingStream` 的 continuation 收尾，用户点「停止」时取消 Task 并保留已生成的部分内容。
+- 视图层只依赖 `AppSettings`（`@Observable`）与 `ModelDirectory`（`@Observable`），通过 environment 注入；模型默认可在运行时切换。
+
+## Liquid Glass 说明
+
+- iOS 26：`GlassSurface` 使用 `View.glassEffect(_:in:)`，输入栏与可点卡片用 `.interactive()`；欢迎页与设置页的主按钮使用系统 `.buttonStyle(.glass)` / `.buttonStyle(.glassProminent)`。
+- iOS 17–25：同一套视图自动回退到 `.ultraThinMaterial` + 细描边，圆角与间距完全一致，因此不会出现两套布局。
+- 所有 `26.0` API 都集中在 `GlassSurface.swift` 与两个 `#available` 分支里，想调整视觉只需改这一处。
+- 更完整的 API 速查（含 `Glass`、`ConcentricRectangle`、`scrollEdgeEffectStyle` 等）见 [docs/ios26-liquid-glass-api.md](docs/ios26-liquid-glass-api.md)。
+
+## 隐私
+
+- 对话内容只会发送给用户所选的模型提供商（`api.openai.com` 或 `api.anthropic.com`）。
+- Key 存于系统钥匙串；App 只读取是否存在用于 UI 状态，不写入日志、不上传。
+- 清除 Key 会同时清空该提供商的模型缓存列表。
+
+## 已知限制
+
+- 本仓库在 Linux 上生成，**未在 Xcode 中实际编译过**（环境没有 macOS/Xcode）。代码按 iOS 17 + Xcode 26 SDK 的手写工程校验过结构，但首次打开时仍可能需要按编译器提示微调（最可能是 Swift 6 并发标注与个别 SDK 签名差异）。
+- 未包含 App Store 签名、隐私清单（PrivacyInfo.xcprivacy）与 CI 配置。
+- 没有实现多模态（图片/语音）、联网搜索与提示词库。
