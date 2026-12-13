@@ -8,8 +8,10 @@ scheme: Lumen
 bundle_id: app.lumen.Lumen
 display_name: Lumen
 
-# 仓库里已经提交了 .xcodeproj 和共享 scheme，没有生成/同步脚本。
-sync_command: 'true'
+# 仓库里已经提交了 .xcodeproj 和共享 scheme，没有生成脚本。
+# AnyLanguageModel 依赖带 Swift 宏，CI 上需要先关闭宏指纹校验，否则 xcodebuild 直接报
+# 「Macro "AnyLanguageModelMacros" must be enabled before it can be used」。
+sync_command: "defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES"
 generate_command: 'true'
 
 # CI 机上固定的工具链。镜像升级后若报"没有这个模拟器"，按报错列表改这里。
