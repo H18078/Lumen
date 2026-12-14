@@ -108,11 +108,11 @@ extension Conversation {
     func adoptTitleIfNeeded(from text: String) {
         guard title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         let firstLine = text
-            .split(separator: "\n", omittingEmptySubsequences: true)
-            .first
-            .map(String.init) ?? text
-        let cleaned = firstLine.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !cleaned.isEmpty else { return }
-        title = String(cleaned.prefix(28))
+            .split(separator: "\n")
+            .lazy
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { !$0.isEmpty }
+        guard let firstLine, !firstLine.isEmpty else { return }
+        title = String(firstLine.prefix(28))
     }
 }
