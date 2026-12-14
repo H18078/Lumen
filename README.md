@@ -49,7 +49,7 @@ iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
 
 1. GitHub → Actions → **Build IPA** → `Run workflow`（配置默认 `Release`）。
 2. 跑完后下载 artifact `Lumen-unsigned-ipa`，里面是 `Lumen-unsigned.ipa`（`Payload/Lumen.app`，arm64，iOS 17.0+）。
-3. 用 Sideloadly / AltNow 等工具，以你自己的 Apple ID 免费重签名后安装到设备（免费账号有效期 7 天，需要开发者模式）。
+3. 用 Sideloadly / AltStore 等工具，以你自己的 Apple ID 免费重签名后安装到设备（免费账号有效期 7 天，需要开发者模式）。
 4. 想要真正可分发的 IPA / TestFlight，需要 Apple Developer 证书与 App Store Connect 密钥，接入等级 2（签名 + 上传）后才能由 CI 直接产出。
 
 构建任务：<https://github.com/H18078/Lumen/actions/workflows/build-ipa.yml>
