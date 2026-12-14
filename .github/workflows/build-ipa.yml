@@ -1,0 +1,77 @@
+# 手动构建 IPA（未签名）
+#
+# 仓库没有 Apple 签名证书，因此这里产出的是**未签名**的 Lumen-unsigned.ipa：
+# 可以用 Sideloadly / AltStore 等工具用你自己的 Apple ID 重签名后安装，
+# 或者把证书与描述文件配置成 secrets 后再改成签名构建 / TestFlight 上传。
+name: Build IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: 构建配置
+        type: choice
+        options: [Release, Debug]
+        default: Release
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: Build unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+
+      - name: Skip macro fingerprint validation
+        run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+
+      - name: Cache Swift packages
+        uses: actions/cache@v6
+        with:
+          path: .ipa-derived-data/SourcePackages
+          key: ipa-packages-${{ runner.os }}-xcode26.6-${{ hashFiles('Lumen.xcodeproj/project.pbxproj') }}
+          restore-keys: ipa-packages-${{ runner.os }}-xcode26.6-
+
+      - name: Build app for device without signing
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Lumen.xcodeproj \
+            -scheme Lumen \
+            -configuration "${{ inputs.configuration }}" \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath .ipa-derived-data \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP_DIR=".ipa-derived-data/Build/Products/${{ inputs.configuration }}-iphoneos"
+          APP_PATH=$(find "$APP_DIR" -maxdepth 1 -name '*.app' | head -1)
+          test -n "$APP_PATH"
+          echo "App: $APP_PATH"
+          rm -rf Payload Lumen-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          cd Payload
+          zip -qry ../Lumen-unsigned.ipa "$(basename "$APP_PATH")"
+          cd ..
+          ls -lh Lumen-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: Lumen-unsigned-ipa
+          path: Lumen-unsigned.ipa
+          retention-days: 14
