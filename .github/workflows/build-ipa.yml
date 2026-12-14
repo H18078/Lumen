@@ -64,10 +64,14 @@ jobs:
           rm -rf Payload Lumen-unsigned.ipa
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
-          cd Payload
-          zip -qry ../Lumen-unsigned.ipa "$(basename "$APP_PATH")"
-          cd ..
+          zip -qry Lumen-unsigned.ipa Payload
           ls -lh Lumen-unsigned.ipa
+          python3 - <<'CHECK'
+          import zipfile
+          z = zipfile.ZipFile("Lumen-unsigned.ipa")
+          assert all(n.startswith("Payload/") for n in z.namelist()), "IPA must contain Payload/"
+          print("Payload/ layout OK")
+          CHECK
 
       - name: Upload IPA
         uses: actions/upload-artifact@v6
