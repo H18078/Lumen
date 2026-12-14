@@ -2,7 +2,7 @@
 
 [![Build & Test](https://github.com/H18078/Lumen/actions/workflows/build-test.yml/badge.svg)](https://github.com/H18078/Lumen/actions/workflows/build-test.yml)
 
-> 仓库：<https://github.com/H18078/Lumen> · 最近一次 CI 绿色运行：[Build & Test #6](https://github.com/H18078/Lumen/actions/runs/49187565289)（34 个单元测试全部通过，并在 iPhone 17 Pro / iOS 26.5 模拟器上启动截图）
+> 仓库：<https://github.com/H18078/Lumen> · 最近一次 CI 绿色运行：[Build & Test](https://github.com/H18078/Lumen/actions/runs/49190906768)（33 个单元测试全部通过，并在 iPhone 17 Pro / iOS 26.5 模拟器上启动截图）
 
 一个纯云端、原生 SwiftUI 的 AI 聊天 App 示例。界面语言为中文，视觉基于 **Liquid Glass**（iOS 26）并为 iOS 17–18 提供材质降级。模型接入使用 [AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel)，只连接云端提供商（OpenAI / Anthropic），**不含任何本地模型**。
 
@@ -41,7 +41,7 @@ iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
 - 需要手动跑时，在 Actions 页面选 `Build & Test` → `Run workflow`；`suite` 选 `fast`（默认）/ `ui` / `full`，需要重录快照再勾 `record_snapshots`。
 - 配置在 `.ios-ci.yml`（工程、scheme、工具链版本），入口是 `.github/workflows/build-test.yml`（已 pin 到 release commit `df71d60` / v1.1.0）。协约见 `AGENTS.md`。
 
-最近一次运行（`master`）：34 个单元测试全部通过，CI 同时完成了无签名编译、模拟器启动截图与无障碍树采集。升级 CI 时的协约（新功能带测试、删测试要写理由、界面改动先录快照）见 `AGENTS.md`。
+最近一次运行（`master`）：33 个单元测试全部通过，CI 同时完成了无签名编译、模拟器启动截图与无障碍树采集。升级 CI 时的协约（新功能带测试、删测试要写理由、界面改动先录快照）见 `AGENTS.md`。
 
 ## 目录结构
 
