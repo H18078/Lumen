@@ -30,7 +30,7 @@ struct ComposerBar: View {
         ) {
             VStack(alignment: .leading, spacing: 6) {
                 TextField("给 \(modelName) 发消息…", text: $text, axis: .vertical)
-                    .font(.system(.body, design: .rounded))
+                    .font(.system(.body))
                     .lineLimit(1...6)
                     .focused($isFocused)
                     .padding(.horizontal, 8)
@@ -60,7 +60,7 @@ struct ComposerBar: View {
                     .fill(provider.accentColor)
                     .frame(width: 7, height: 7)
                 Text(modelName)
-                    .font(.system(.caption, design: .rounded).weight(.medium))
+                    .font(.system(.caption).weight(.medium))
                     .lineLimit(1)
                 Image(systemName: "chevron.down")
                     .font(.system(size: 9, weight: .bold))
@@ -129,5 +129,5 @@ struct ComposerBar: View {
             onModelTap: {}
         )
     }
-    .background { AmbientBackground(palette: .aurora) }
+    .background(Color(uiColor: .systemBackground))
 }

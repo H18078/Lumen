@@ -49,7 +49,6 @@ struct ModelPickerSheet: View {
                 .padding(Theme.screenPadding)
             }
             .scrollDismissesKeyboard(.immediately)
-            .background { AmbientBackground(palette: settings.palette) }
             .navigationTitle("选择模型")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -99,7 +98,7 @@ struct ModelPickerSheet: View {
             TextField("搜索模型", text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .font(.system(.subheadline, design: .rounded))
+                .font(.system(.subheadline))
             if !query.isEmpty {
                 Button {
                     query = ""
@@ -128,7 +127,7 @@ struct ModelPickerSheet: View {
             if choices.isEmpty {
                 GlassCard {
                     Text("没有匹配的模型。换个关键词，或在下方手动输入模型 ID。")
-                        .font(.system(.footnote, design: .rounded))
+                        .font(.system(.footnote))
                         .foregroundStyle(.secondary)
                 }
             } else {
@@ -158,7 +157,7 @@ struct ModelPickerSheet: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
                         Text(choice.displayName)
-                            .font(.system(.subheadline, design: .rounded).weight(.medium))
+                            .font(.system(.subheadline).weight(.medium))
                             .foregroundStyle(.primary)
                         if choice.isRecommended {
                             StatusPill(text: "推荐", tint: selectedProvider.accentColor)
@@ -195,7 +194,7 @@ struct ModelPickerSheet: View {
                 }
             } label: {
                 Label("手动输入模型 ID", systemImage: isEditingCustomModel ? "chevron.up" : "square.and.pencil")
-                    .font(.system(.footnote, design: .rounded).weight(.medium))
+                    .font(.system(.footnote).weight(.medium))
                     .foregroundStyle(Color.accentColor)
             }
             .buttonStyle(.plain)
@@ -215,7 +214,7 @@ struct ModelPickerSheet: View {
                             conversation.touch()
                             dismiss()
                         }
-                        .font(.system(.footnote, design: .rounded).weight(.semibold))
+                        .font(.system(.footnote).weight(.semibold))
                         .buttonStyle(.borderedProminent)
                         .controlSize(.small)
                     }

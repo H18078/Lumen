@@ -52,7 +52,7 @@ struct ChatView: View {
             .padding(.bottom, 10)
         }
         .frame(maxWidth: .infinity)
-        .background { AmbientBackground(palette: settings.palette) }
+        .background(Color(uiColor: .systemBackground))
         .navigationTitle(conversation.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

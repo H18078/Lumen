@@ -35,7 +35,7 @@ struct MessageBubbleView: View {
             Spacer(minLength: 56)
 
             Text(text)
-                .font(.system(.body, design: .rounded))
+                .font(.system(.body))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.leading)
                 .padding(.horizontal, 16)
@@ -48,13 +48,7 @@ struct MessageBubbleView: View {
                         topTrailingRadius: 22,
                         style: .continuous
                     )
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.accentColor, Color.accentColor.opacity(0.68)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .fill(Color.accentColor)
                 }
                 .textSelection(.enabled)
                 .contextMenu {
@@ -201,5 +195,5 @@ struct BlinkingCursor: View {
         )
     }
     .padding()
-    .background { AmbientBackground(palette: .aurora) }
+    .background(Color(uiColor: .systemBackground))
 }

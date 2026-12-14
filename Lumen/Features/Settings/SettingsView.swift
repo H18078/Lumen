@@ -38,16 +38,11 @@ struct SettingsView: View {
                         promptSection
                     }
 
-                    SectionHeader(title: "外观")
-                    GlassCard {
-                        paletteSection
-                    }
-
                     aboutSection
                 }
                 .padding(Theme.screenPadding)
             }
-            .background { AmbientBackground(palette: settings.palette) }
+            .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -125,7 +120,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("Temperature")
-                        .font(.system(.subheadline, design: .rounded))
+                        .font(.system(.subheadline))
                     Spacer()
                     Text(String(format: "%.2f", settings.temperature))
                         .font(.system(.subheadline, design: .monospaced))
@@ -142,7 +137,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("最大输出 token")
-                        .font(.system(.subheadline, design: .rounded))
+                        .font(.system(.subheadline))
                     Spacer()
                     Text("\(settings.maximumResponseTokens)")
                         .font(.system(.subheadline, design: .monospaced))
@@ -170,7 +165,7 @@ struct SettingsView: View {
             TextEditor(
                 text: Binding(get: { settings.systemPrompt }, set: { settings.setSystemPrompt($0) })
             )
-            .font(.system(.callout, design: .rounded))
+            .font(.system(.callout))
             .scrollContentBackground(.hidden)
             .frame(minHeight: 96)
             .padding(10)
@@ -185,49 +180,6 @@ struct SettingsView: View {
             .font(.caption)
             .buttonStyle(.plain)
             .foregroundStyle(.secondary)
-        }
-    }
-
-    // MARK: - Appearance
-
-    private var paletteSection: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                ForEach(BackgroundPalette.all) { palette in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.35)) {
-                            settings.setPalette(palette.id)
-                        }
-                    } label: {
-                        VStack(spacing: 7) {
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(palette.gradient)
-                                .frame(width: 70, height: 92)
-                                .overlay {
-                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                        .strokeBorder(.white.opacity(0.18), lineWidth: 0.75)
-                                }
-                                .overlay(alignment: .topTrailing) {
-                                    if settings.palette.id == palette.id {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .font(.system(size: 17, weight: .semibold))
-                                            .foregroundStyle(.white)
-                                            .shadow(radius: 3)
-                                            .padding(6)
-                                    }
-                                }
-                            Text(palette.name)
-                                .font(.caption2)
-                                .foregroundStyle(settings.palette.id == palette.id ? .primary : .secondary)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("配色 \(palette.name)")
-                    .accessibilityAddTraits(settings.palette.id == palette.id ? [.isSelected] : [])
-                }
-            }
-            .padding(.vertical, 2)
         }
     }
 
@@ -324,7 +276,7 @@ struct APIKeyCard: View {
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text(provider.displayName)
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .font(.system(.subheadline).weight(.semibold))
                         Text(isConfigured ? "已保存在钥匙串" : "未配置")
                             .font(.caption2)
                             .foregroundStyle(isConfigured ? .green : .secondary)

@@ -51,7 +51,6 @@ struct ChatSettingsSheet: View {
                 }
                 .padding(Theme.screenPadding)
             }
-            .background { AmbientBackground(palette: settings.palette) }
             .navigationTitle("对话设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -135,7 +134,7 @@ struct ChatSettingsSheet: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("Temperature")
-                        .font(.system(.subheadline, design: .rounded))
+                        .font(.system(.subheadline))
                     Spacer()
                     Text(String(format: "%.2f", conversation.temperature))
                         .font(.system(.subheadline, design: .monospaced))
@@ -148,7 +147,7 @@ struct ChatSettingsSheet: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("最大输出 token")
-                        .font(.system(.subheadline, design: .rounded))
+                        .font(.system(.subheadline))
                     Spacer()
                     Text("\(conversation.maximumResponseTokens)")
                         .font(.system(.subheadline, design: .monospaced))
@@ -167,7 +166,7 @@ struct ChatSettingsSheet: View {
     private var promptSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             TextEditor(text: systemPromptBinding)
-                .font(.system(.callout, design: .rounded))
+                .font(.system(.callout))
                 .scrollContentBackground(.hidden)
                 .frame(minHeight: 110)
                 .padding(10)
@@ -201,7 +200,7 @@ struct ChatSettingsSheet: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 TextField("对话标题", text: titleBinding)
-                    .font(.system(.subheadline, design: .rounded))
+                    .font(.system(.subheadline))
                     .textInputAutocapitalization(.never)
                     .padding(10)
                     .background {
@@ -221,7 +220,7 @@ struct ChatSettingsSheet: View {
                 showClearConfirmation = true
             } label: {
                 Label("清空这段对话", systemImage: "trash")
-                    .font(.system(.subheadline, design: .rounded))
+                    .font(.system(.subheadline))
             }
             .buttonStyle(.plain)
             .foregroundStyle(.red)
@@ -331,7 +330,7 @@ struct ProviderChip: View {
                 Image(systemName: provider.symbolName)
                     .font(.system(size: 12, weight: .semibold))
                 Text(provider.displayName)
-                    .font(.system(.subheadline, design: .rounded).weight(.medium))
+                    .font(.system(.subheadline).weight(.medium))
             }
             .foregroundStyle(isSelected ? .white : .primary)
             .padding(.horizontal, 12)

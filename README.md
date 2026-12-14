@@ -20,7 +20,7 @@ iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
 - **模型选择**：每个对话独立选择提供商与模型；内置精选清单开箱可用，填写 Key 后可一键从 `/v1/models` 拉取服务端最新列表（失败自动回退内置清单）。
 - **会话管理**：SwiftData 持久化，侧滑删除，自动用首条消息生成标题，相对时间显示。
 - **每个对话独立参数**：系统提示词、temperature、最大输出 token。
-- **Liquid Glass**：iOS 26 上气泡、输入栏、按钮使用真正的 `glassEffect(_:in:)`，操作按钮使用系统 `.glass` / `.glassProminent` 按钮样式，旧系统回退到 `.ultraThinMaterial`；支持 Reduce Motion、浅色/深色、四套动态渐变背景。
+- **Liquid Glass**：iOS 26 上气泡、输入栏、按钮使用真正的 `glassEffect(_:in:)`，操作按钮使用系统 `.glass` / `.glassProminent` 按钮样式，旧系统回退到系统材质；界面完全使用系统背景、系统字体与系统强调色，没有自定义背景图、渐变或光晕。
 - **错误处理**：401/403/429/5xx/断网/超时/上下文超限等映射为可执行的中文提示。
 
 ## 快速开始
@@ -59,9 +59,8 @@ Lumen/
 │   ├── ProviderCatalog.swift   # 提供商元数据与内置模型清单
 │   └── ErrorPresenter.swift    # 错误 → 中文可操作提示
 ├── DesignSystem/
-│   ├── Theme.swift             # 尺寸、配色、自适应背景
+│   ├── Theme.swift             # 尺寸与字体度量
 │   ├── GlassSurface.swift      # Liquid Glass / 材质降级（唯一可用性分界点）
-│   ├── AmbientBackground.swift # 缓慢漂移的光晕背景
 │   ├── Components.swift        # 玻璃卡片、区块标题等
 │   └── MarkdownView.swift      # 轻量 Markdown 渲染器
 ├── Features/

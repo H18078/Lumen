@@ -36,7 +36,6 @@ final class AppSettingsTests: XCTestCase {
         XCTAssertEqual(settings.systemPrompt, ProviderKind.openAI.defaultSystemPrompt)
         XCTAssertEqual(settings.temperature, 0.7, accuracy: 0.0001)
         XCTAssertEqual(settings.maximumResponseTokens, 2_048)
-        XCTAssertEqual(settings.paletteID, BackgroundPalette.defaultID)
         XCTAssertFalse(settings.isConfigured(.openAI))
         XCTAssertFalse(settings.hasAnyKey)
     }
@@ -99,13 +98,4 @@ final class AppSettingsTests: XCTestCase {
         XCTAssertEqual(settings.systemPrompt, ProviderKind.openAI.defaultSystemPrompt)
     }
 
-    func testPaletteSelectionPersists() {
-        let settings = AppSettings(defaults: defaults)
-        let target = BackgroundPalette.all.first { $0.id != settings.paletteID } ?? BackgroundPalette.all[0]
-
-        settings.setPalette(target.id)
-
-        XCTAssertEqual(settings.palette.id, target.id)
-        XCTAssertEqual(AppSettings(defaults: defaults).paletteID, target.id)
-    }
 }

@@ -27,7 +27,7 @@ struct ChatWelcomeView: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("今天想聊点什么？")
-                    .font(.system(.title2, design: .rounded).weight(.semibold))
+                    .font(.system(.title2).weight(.semibold))
                     .foregroundStyle(.primary)
                 Text("消息只会发送给你选择的云服务商。")
                     .font(.footnote)
@@ -37,7 +37,7 @@ struct ChatWelcomeView: View {
             if !hasKey {
                 Button(action: onConfigure) {
                     Label("配置 \(provider.displayName) API Key", systemImage: "key.fill")
-                        .font(.system(.callout, design: .rounded).weight(.semibold))
+                        .font(.system(.callout).weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
@@ -80,7 +80,7 @@ struct ChatWelcomeView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text("Lumen")
-                    .font(.system(.title3, design: .rounded).weight(.bold))
+                    .font(.system(.title3).weight(.bold))
                 Text("\(provider.displayName) · \(modelName)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -99,7 +99,7 @@ struct ChatWelcomeView: View {
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(provider.accentColor)
                 Text(suggestion)
-                    .font(.system(.subheadline, design: .rounded))
+                    .font(.system(.subheadline))
                     .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)

@@ -34,7 +34,7 @@ struct SectionHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.system(.footnote, design: .rounded).weight(.semibold))
+                .font(.system(.footnote).weight(.semibold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
             if let subtitle {
@@ -84,7 +84,7 @@ struct IconRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(.subheadline, design: .rounded).weight(.medium))
+                    .font(.system(.subheadline).weight(.medium))
                 if let detail {
                     Text(detail)
                         .font(.caption)

@@ -31,15 +31,14 @@ struct ConversationListView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            ZStack {
-                AmbientBackground(palette: settings.palette)
-
+            Group {
                 if conversations.isEmpty {
                     emptyState
                 } else {
                     list
                 }
             }
+            .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Lumen")
             .navigationDestination(for: Conversation.self) { conversation in
                 ChatView(conversation: conversation)
@@ -127,13 +126,7 @@ struct ConversationListView: View {
 
             Image(systemName: "sparkles")
                 .font(.system(size: 46, weight: .light))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [settings.palette.glow, settings.palette.secondaryGlow],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .foregroundStyle(.tint)
                 .symbolRenderingMode(.hierarchical)
 
             VStack(spacing: 6) {
@@ -150,7 +143,7 @@ struct ConversationListView: View {
                 startConversation()
             } label: {
                 Label("新对话", systemImage: "plus.bubble")
-                    .font(.system(.body, design: .rounded).weight(.semibold))
+                    .font(.system(.body).weight(.semibold))
                     .padding(.horizontal, 22)
                     .padding(.vertical, 13)
             }
@@ -214,7 +207,7 @@ struct ConversationRow: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
                         Text(conversation.displayTitle)
-                            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            .font(.system(.subheadline).weight(.semibold))
                             .foregroundStyle(.primary)
                             .lineLimit(1)
                         Spacer(minLength: 0)
@@ -270,7 +263,7 @@ struct MissingKeyBanner: View {
                     .font(.system(size: 14, weight: .semibold))
                 VStack(alignment: .leading, spacing: 1) {
                     Text("还没有配置模型服务")
-                        .font(.system(.footnote, design: .rounded).weight(.semibold))
+                        .font(.system(.footnote).weight(.semibold))
                     Text("填入 OpenAI 或 Anthropic 的 API Key 后即可开始对话")
                         .font(.caption2)
                         .foregroundStyle(.secondary)

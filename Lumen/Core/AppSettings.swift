@@ -19,7 +19,6 @@ final class AppSettings {
         static let temperature = "lumen.settings.temperature"
         static let maximumTokens = "lumen.settings.maximumTokens"
         static let systemPrompt = "lumen.settings.systemPrompt"
-        static let palette = "lumen.settings.palette"
     }
 
     private let defaults: UserDefaults
@@ -29,7 +28,6 @@ final class AppSettings {
     private(set) var temperature: Double
     private(set) var maximumResponseTokens: Int
     private(set) var systemPrompt: String
-    private(set) var paletteID: String
 
     /// Keychain presence per provider, refreshed on launch and after edits.
     private(set) var keyAvailability: [ProviderKind: Bool] = [:]
@@ -61,21 +59,10 @@ final class AppSettings {
             systemPrompt = storedProvider.defaultSystemPrompt
         }
 
-        paletteID = defaults.string(forKey: DefaultsKey.palette) ?? BackgroundPalette.defaultID
-
         refreshKeyAvailability()
     }
 
     // MARK: - Model selection
-
-    var palette: BackgroundPalette {
-        BackgroundPalette.palette(withID: paletteID)
-    }
-
-    func setPalette(_ id: String) {
-        paletteID = id
-        defaults.set(id, forKey: DefaultsKey.palette)
-    }
 
     func setProvider(_ provider: ProviderKind) {
         guard provider != self.provider else { return }

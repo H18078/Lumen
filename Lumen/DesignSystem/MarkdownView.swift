@@ -303,9 +303,9 @@ struct MarkdownText: View {
 
     private func headingFont(_ level: Int) -> Font {
         switch level {
-        case 1: .system(.title2, design: .rounded).weight(.bold)
-        case 2: .system(.title3, design: .rounded).weight(.semibold)
-        default: .system(.headline, design: .rounded).weight(.semibold)
+        case 1: .system(.title2).weight(.bold)
+        case 2: .system(.title3).weight(.semibold)
+        default: .system(.headline).weight(.semibold)
         }
     }
 }
@@ -346,7 +346,7 @@ struct CodeBlockView: View {
         }
         .background {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Color.adaptive(light: 0xF1F2F7, dark: 0x0D1018))
+                .fill(Color(uiColor: .secondarySystemBackground))
         }
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
