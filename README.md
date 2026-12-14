@@ -43,6 +43,17 @@ iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
 
 最近一次运行（`master`）：33 个单元测试全部通过，CI 同时完成了无签名编译、模拟器启动截图与无障碍树采集。升级 CI 时的协约（新功能带测试、删测试要写理由、界面改动先录快照）见 `AGENTS.md`。
 
+## 构建 IPA（未签名）
+
+仓库里没有 Apple 签名证书，所以 CI 产出的是**未签名 IPA**，不能直接双击安装：
+
+1. GitHub → Actions → **Build IPA** → `Run workflow`（配置默认 `Release`）。
+2. 跑完后下载 artifact `Lumen-unsigned-ipa`，里面是 `Lumen-unsigned.ipa`（`Payload/Lumen.app`，arm64，iOS 17.0+）。
+3. 用 Sideloadly / AltNow 等工具，以你自己的 Apple ID 免费重签名后安装到设备（免费账号有效期 7 天，需要开发者模式）。
+4. 想要真正可分发的 IPA / TestFlight，需要 Apple Developer 证书与 App Store Connect 密钥，接入等级 2（签名 + 上传）后才能由 CI 直接产出。
+
+构建任务：<https://github.com/H18078/Lumen/actions/workflows/build-ipa.yml>
+
 ## 目录结构
 
 ```
