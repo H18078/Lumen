@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		1A000000000000000000000A /* AnyLanguageModel in Frameworks */ = {isa = PBXBuildFile; productRef = 1A000000000000000000000C /* AnyLanguageModel */; };
-		1A000000000000000000002C /* AnyLanguageModel in Frameworks */ = {isa = PBXBuildFile; productRef = 1A000000000000000000002B /* AnyLanguageModel */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,7 +51,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1A000000000000000000002C /* AnyLanguageModel in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -120,9 +118,6 @@
 				1A000000000000000000002A /* LumenTests */,
 			);
 			name = LumenTests;
-			packageProductDependencies = (
-				1A000000000000000000002B /* AnyLanguageModel */,
-			);
 			productName = LumenTests;
 			productReference = 1A0000000000000000000020 /* LumenTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -485,11 +480,6 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		1A000000000000000000000C /* AnyLanguageModel */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 1A000000000000000000000B /* XCRemoteSwiftPackageReference "AnyLanguageModel" */;
-			productName = AnyLanguageModel;
-		};
-		1A000000000000000000002B /* AnyLanguageModel */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 1A000000000000000000000B /* XCRemoteSwiftPackageReference "AnyLanguageModel" */;
 			productName = AnyLanguageModel;
