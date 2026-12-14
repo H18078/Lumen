@@ -103,9 +103,13 @@ struct ModelPickerSheet: View {
                 Button {
                     query = ""
                 } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.tertiary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("清除搜索")
             }
         }
         .padding(.horizontal, 14)
@@ -196,8 +200,12 @@ struct ModelPickerSheet: View {
                 Label("手动输入模型 ID", systemImage: isEditingCustomModel ? "chevron.up" : "square.and.pencil")
                     .font(.system(.footnote).weight(.medium))
                     .foregroundStyle(Color.accentColor)
+                    .padding(.vertical, 12)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(isEditingCustomModel ? "收起手动输入" : "手动输入模型 ID")
 
             if isEditingCustomModel {
                 GlassCard(padding: 12) {
@@ -216,7 +224,7 @@ struct ModelPickerSheet: View {
                         }
                         .font(.system(.footnote).weight(.semibold))
                         .buttonStyle(.borderedProminent)
-                        .controlSize(.small)
+                        .controlSize(.regular)
                     }
                 }
             }
@@ -235,7 +243,7 @@ struct ModelPickerSheet: View {
             }
         }
         .font(.caption2)
-        .foregroundStyle(.tertiary)
+        .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
     }
 

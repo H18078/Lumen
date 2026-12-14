@@ -339,7 +339,8 @@ struct ProviderChip: View {
                 Capsule(style: .continuous)
                     .fill(isSelected ? provider.accentColor : Color.primary.opacity(0.06))
             }
-            .contentShape(Capsule(style: .continuous))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])

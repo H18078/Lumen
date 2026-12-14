@@ -62,16 +62,10 @@ struct ChatWelcomeView: View {
     private var directoryHintNeeded: Bool { !hasKey }
 
     private var header: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 16) {
             ZStack {
                 Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [provider.accentColor.opacity(0.9), provider.accentColor.opacity(0.45)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .fill(provider.accentColor)
                     .frame(width: 52, height: 52)
                 Image(systemName: "sparkles")
                     .font(.system(size: 22, weight: .semibold))
@@ -107,9 +101,10 @@ struct ChatWelcomeView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.tertiary)
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(minHeight: 44)
         }
         .buttonStyle(.plain)
         .modifier(SuggestionChip())

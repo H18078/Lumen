@@ -17,6 +17,7 @@ struct ComposerBar: View {
     let onModelTap: () -> Void
 
     @FocusState private var isFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var canSend: Bool {
         !isStreaming && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -28,15 +29,15 @@ struct ComposerBar: View {
             tint: nil,
             isInteractive: true
         ) {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 TextField("给 \(modelName) 发消息…", text: $text, axis: .vertical)
                     .font(.system(.body))
                     .lineLimit(1...6)
                     .focused($isFocused)
                     .padding(.horizontal, 8)
-                    .padding(.top, 10)
+                    .padding(.top, 8)
 
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     modelChip
                     Spacer(minLength: 8)
                     if isStreaming {
@@ -45,11 +46,11 @@ struct ComposerBar: View {
                         sendButton
                     }
                 }
-                .padding(.horizontal, 6)
-                .padding(.bottom, 6)
+                .padding(.horizontal, 8)
+                .padding(.bottom, 8)
             }
         }
-        .animation(.snappy(duration: 0.25), value: isStreaming)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: isStreaming)
         .padding(.horizontal, Theme.screenPadding)
     }
 
@@ -72,7 +73,8 @@ struct ComposerBar: View {
             .background {
                 Capsule(style: .continuous).fill(Color.primary.opacity(0.06))
             }
-            .contentShape(Capsule(style: .continuous))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("切换模型，当前 \(modelName)")
@@ -84,21 +86,14 @@ struct ComposerBar: View {
                 .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
-                .background {
-                    Circle().fill(
-                        LinearGradient(
-                            colors: [Color.accentColor, Color.accentColor.opacity(0.7)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                }
-                .contentShape(Circle())
+                .background { Circle().fill(Color.accentColor) }
+                .padding(4)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!canSend)
         .opacity(canSend ? 1 : 0.4)
-        .animation(.snappy(duration: 0.2), value: canSend)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: canSend)
         .accessibilityLabel("发送")
     }
 
@@ -109,7 +104,8 @@ struct ComposerBar: View {
                 .foregroundStyle(.primary)
                 .frame(width: 36, height: 36)
                 .background { Circle().fill(Color.primary.opacity(0.1)) }
-                .contentShape(Circle())
+                .padding(4)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("停止生成")

@@ -62,7 +62,7 @@ struct MessageBubbleView: View {
 
     private var assistantBubble: some View {
         GlassSurface(shape: .rounded(Theme.bubbleRadius)) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 if text.isEmpty, isStreaming {
                     TypingIndicator()
                 } else {
@@ -75,7 +75,7 @@ struct MessageBubbleView: View {
                 footer
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 14)
+            .padding(.vertical, 16)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -84,17 +84,17 @@ struct MessageBubbleView: View {
     @ViewBuilder
     private var footer: some View {
         if !text.isEmpty || timestamp != nil {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 if let usage, usage.input + usage.output > 0 {
                     Text("\(usage.input) 入 · \(usage.output) 出")
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
 
                 if wasStopped {
                     Text("已停止")
                         .font(.caption2.weight(.medium))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(Capsule().fill(Color.primary.opacity(0.06)))
@@ -103,7 +103,7 @@ struct MessageBubbleView: View {
                 if let timestamp {
                     Text(timestamp.formatted(date: .omitted, time: .shortened))
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
 
                 Spacer(minLength: 0)
@@ -120,7 +120,7 @@ struct MessageBubbleView: View {
                         Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(.tertiary)
-                            .frame(width: 28, height: 24)
+                            .frame(width: 44, height: 44)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -143,6 +143,7 @@ struct MessageBubbleView: View {
 // MARK: - Streaming affordances
 
 struct TypingIndicator: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var animating = false
 
     var body: some View {
@@ -161,13 +162,14 @@ struct TypingIndicator: View {
                     )
             }
         }
-        .onAppear { animating = true }
+        .onAppear { if !reduceMotion { animating = true } }
         .padding(.vertical, 4)
         .accessibilityLabel("正在生成回答")
     }
 }
 
 struct BlinkingCursor: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var visible = true
 
     var body: some View {
@@ -176,6 +178,7 @@ struct BlinkingCursor: View {
             .foregroundStyle(Color.accentColor)
             .opacity(visible ? 0.9 : 0.15)
             .onAppear {
+                guard !reduceMotion else { return }
                 withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) {
                     visible = false
                 }

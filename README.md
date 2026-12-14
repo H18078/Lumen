@@ -22,6 +22,7 @@ iOS 17+ · SwiftUI · SwiftData · Xcode 26.4+（Swift 6.3 工具链）
 - **每个对话独立参数**：系统提示词、temperature、最大输出 token。
 - **Liquid Glass**：iOS 26 上气泡、输入栏、按钮使用真正的 `glassEffect(_:in:)`，操作按钮使用系统 `.glass` / `.glassProminent` 按钮样式，旧系统回退到系统材质；界面完全使用系统背景、系统字体与系统强调色，没有自定义背景图、渐变或光晕。
 - **错误处理**：401/403/429/5xx/断网/超时/上下文超限等映射为可执行的中文提示。
+- **无障碍与系统适配**：可交互元素 ≥44pt 命中区、图标按钮带中文 VoiceOver 标签、跟随 Dynamic Type 与深浅色、Reduce Motion 时关闭打字点/光标/滚动动画。
 
 ## 快速开始
 

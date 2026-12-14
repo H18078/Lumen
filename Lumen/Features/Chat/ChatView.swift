@@ -15,6 +15,7 @@ struct ChatView: View {
 
     @Environment(AppSettings.self) private var settings
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var draft = ""
     @State private var liveText = ""
@@ -147,7 +148,7 @@ struct ChatView: View {
     }
 
     private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool = true) {
-        if animated {
+        if animated, !reduceMotion {
             withAnimation(.easeOut(duration: 0.22)) {
                 proxy.scrollTo(Self.bottomAnchor, anchor: .bottom)
             }

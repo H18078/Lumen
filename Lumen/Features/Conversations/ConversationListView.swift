@@ -198,7 +198,7 @@ struct ConversationRow: View {
                 ZStack {
                     Circle()
                         .fill(conversation.provider.accentColor.opacity(0.16))
-                        .frame(width: 38, height: 38)
+                        .frame(width: 44, height: 44)
                     Image(systemName: conversation.provider.symbolName)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(conversation.provider.accentColor)
@@ -273,9 +273,10 @@ struct MissingKeyBanner: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 11)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
             .frame(maxWidth: .infinity)
+            .frame(minHeight: 44)
             .foregroundStyle(.primary)
             .background {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
